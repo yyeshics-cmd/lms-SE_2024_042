@@ -55,6 +55,12 @@ public abstract class Member implements Comparable<Member>{
         setBorrowedCount(this.borrowedCount + 1);
     }
 
+    public void decrementBorrowedCount(){
+        if(borrowedCount > 0){
+            setBorrowedCount(this.borrowedCount - 1);
+        }
+    }
+
     @Override
     public int compareTo(Member other){
         return Integer.compare(other.borrowedCount, this.borrowedCount);
