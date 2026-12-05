@@ -1,5 +1,6 @@
 package lms;
 
+import lms.exception.ItemNotAvailableException;
 import lms.model.*;
 import lms.service.Library;
 
@@ -23,10 +24,14 @@ public class Main {
         library.addMember(s1);
         library.addMember(st1);
 
-        library.lend(b1, s1);
-        library.lend(b1, st1);
-        library.lend(d1, st1);
-        library.lend(m1, st1);
+        try {
+            library.lend(b1, s1);
+            library.lend(b1, st1);
+            library.lend(d1, st1);
+            library.lend(m1, st1);
+        }catch(ItemNotAvailableException e){
+            System.out.println("Cannot lend item: " + e.getMessage());
+        }
 
         library.reserveIfPossible(b1, st1);
         library.reserveIfPossible(d1, st1);
