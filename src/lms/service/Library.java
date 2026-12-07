@@ -94,7 +94,7 @@ public class Library {
                 return m;
             }
         }
-        throw new MemberNotFoundException(memberId + " not found.\n");
+        throw new MemberNotFoundException(memberId + " not found.");
     }
 
     public LibraryItem findItem(String itemId) throws ItemNotAvailableException{
