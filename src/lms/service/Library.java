@@ -1,5 +1,7 @@
 package lms.service;
 
+import lms.exception.ItemNotAvailableException;
+import lms.exception.MemberNotFoundException;
 import lms.model.*;
 
 import java.util.ArrayList;
@@ -27,7 +29,7 @@ public class Library {
         members.add(member);
     }
 
-    public void lend(Loanable thing, Member member){
+    public void lend(Loanable thing, Member member) throws ItemNotAvailableException{
         thing.loan(member);
     }
 
@@ -83,6 +85,45 @@ public class Library {
             System.out.println("Streaming \"" + dvd.getTitle() + "\" (" + dvd.getDurationMinutes() + " min)...");
         }else{
             System.out.println(item.getTitle() + " cannot be streamed - it isn't a DVD.");
+        }
+    }
+
+    public Member findMember(String memberId) throws MemberNotFoundException{
+        for(Member m : members){
+            if(m.getMemberId().equals(memberId)){
+                return m;
+            }
+        }
+        throw new MemberNotFoundException(memberId + " not found.");
+    }
+
+    public LibraryItem findItem(String itemId) throws ItemNotAvailableException{
+        for(LibraryItem item: items){
+            if(item.getId().equals(itemId)){
+                return item;
+            }
+        }
+        throw new ItemNotAvailableException("No item with Id '" + itemId + "'");
+    }
+
+    public void borrowItem(String itemId, String memberId)throws ItemNotAvailableException{
+        Member member = findMember(memberId);
+        LibraryItem item = findItem(itemId);
+
+        if(item instanceof Loanable){
+            ((Loanable) item).loan(member);
+        }else{
+            throw new ItemNotAvailableException(item.getTitle() + " cannot be loaned.");
+        }
+    }
+
+    public void returnItem(String itemId) throws ItemNotAvailableException{
+        LibraryItem item = findItem(itemId);
+
+        if(item instanceof Loanable){
+            ((Loanable) item).returnItem();
+        }else{
+            throw new ItemNotAvailableException(item.getTitle() + " cannot be returned.");
         }
     }
 }
