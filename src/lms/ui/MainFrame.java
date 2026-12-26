@@ -31,6 +31,13 @@ public class MainFrame extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(820, 460);
         setLocationRelativeTo(null);
+
+        add(createHeading(), BorderLayout.NORTH);
+        add(createWestPanel(), BorderLayout.WEST);
+        add(createTablePanel(), BorderLayout.CENTER);
+        add(createSouthPanel(), BorderLayout.SOUTH);
+
+        refreshTable();
     }
 
     private JPanel createTablePanel(){
