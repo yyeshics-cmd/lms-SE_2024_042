@@ -16,6 +16,12 @@ public class MainFrame extends JFrame {
     private JTable table;
     private DefaultTableModel tableModel;
 
+    private JComboBox<String> typeCombo;
+
+    private JTextField idField;
+    private JTextField titleField;
+    private JTextField detailField;
+
     public MainFrame(Library library){
         this.library = library;
 
@@ -39,6 +45,43 @@ public class MainFrame extends JFrame {
         panel.add(scrollPane, BorderLayout.CENTER);
 
         return panel;
+    }
+
+    private JPanel createFormPanel(){
+        JPanel form = new JPanel(
+                new GridLayout(0, 2, 6, 8);
+        );
+
+        form.setBorder(
+                BorderFactory.createTitledBorder("New item")
+        );
+
+        typeCombo = new JComboBox<>(
+                new String[]{"Book", "DVD", "Magazine"}
+        );
+
+        idField = new JTextField();
+        titleField = new JTextField();
+        detailField = new JTextField();
+
+        JButton addButton = new JButton("Add Item");
+
+        form.add(new JLabel("Type: "));
+        form.add(typeCombo);
+
+        form.add(new JLabel("ID: "));
+        form.add(idField);
+
+        form.add(new JLabel("Title: "));
+        form.add(titleField);
+
+        form.add(new JLabel("Detail: "));
+        form.add(detailField);
+
+        form.add(new JLabel(""));
+        form.add(addButton);
+
+        return form;
     }
 
     private void refreshTable(){
