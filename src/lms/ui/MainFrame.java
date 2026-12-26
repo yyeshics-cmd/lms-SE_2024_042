@@ -22,6 +22,8 @@ public class MainFrame extends JFrame {
     private JTextField titleField;
     private JTextField detailField;
 
+    private JLabel statusLabel;
+
     public MainFrame(Library library){
         this.library = library;
 
@@ -95,7 +97,36 @@ public class MainFrame extends JFrame {
         return westpanel;
     }
 
+    private JLabel createHeading(){
+        JLabel heading = new JLabel(
+                "Library Management System", SwingConstants.CENTER
+        );
 
+        heading.setFont(new Font("Arial", Font.BOLD, 22));
+
+        return heading;
+    }
+
+    private JPanel createSouthPanel(){
+        JPanel southPanel = new JPanel(new BorderLayout());
+
+        statusLabel = new JLabel("Ready");
+
+        JPanel buttonPanel = new JPanel(
+                new FlowLayout(FlowLayout.RIGHT)
+        );
+
+        JButton borrowButton = new JButton("Borrow");
+        JButton returnButton = new JButton("Return");
+
+        buttonPanel.add(borrowButton);
+        buttonPanel.add(returnButton);
+
+        southPanel.add(statusLabel, BorderLayout.WEST);
+        southPanel.add(buttonPanel, BorderLayout.EAST);
+
+        return southPanel;
+    }
 
     private void refreshTable(){
         tableModel.setRowCount(0);
