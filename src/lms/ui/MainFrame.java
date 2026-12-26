@@ -84,6 +84,19 @@ public class MainFrame extends JFrame {
         return form;
     }
 
+    private JPanel createWestPanel(){
+        JPanel westpanel = new JPanel(new BorderLayout());
+
+        westpanel.add(
+                createFormPanel(),
+                BorderLayout.NORTH
+        );
+
+        return westpanel;
+    }
+
+
+
     private void refreshTable(){
         tableModel.setRowCount(0);
 
