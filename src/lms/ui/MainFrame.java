@@ -58,7 +58,7 @@ public class MainFrame extends JFrame {
 
     private JPanel createFormPanel(){
         JPanel form = new JPanel(
-                new GridLayout(0, 2, 6, 8);
+                new GridLayout(0, 2, 6, 8)
         );
 
         form.setBorder(
