@@ -1,10 +1,7 @@
 package lms.ui;
 
-import lms.model.Book;
-import lms.model.DVD;
-import lms.model.LibraryItem;
-import lms.model.Magazine;
-import lms.service.Library;
+import lms.model.*;
+import lms.service.LibraryController;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
@@ -12,11 +9,12 @@ import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 
 public class MainFrame extends JFrame {
-    private Library library;
+    private LibraryController controller;
     private JTable table;
     private DefaultTableModel tableModel;
 
     private JComboBox<String> typeCombo;
+    private JComboBox<String> memberCombo;
 
     private JTextField idField;
     private JTextField titleField;
@@ -24,8 +22,8 @@ public class MainFrame extends JFrame {
 
     private JLabel statusLabel;
 
-    public MainFrame(Library library){
-        this.library = library;
+    public MainFrame(LibraryController controller){
+        this.controller = controller;
 
         setTitle("Library Management System");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -38,6 +36,7 @@ public class MainFrame extends JFrame {
         add(createSouthPanel(), BorderLayout.SOUTH);
 
         refreshTable();
+        refreshMemberCombo();
     }
 
     private JPanel createTablePanel(){
@@ -123,6 +122,10 @@ public class MainFrame extends JFrame {
                 new FlowLayout(FlowLayout.RIGHT)
         );
 
+        memberCombo = new JComboBox<>();
+
+        buttonPanel.add(memberCombo);
+
         JButton borrowButton = new JButton("Borrow");
         JButton returnButton = new JButton("Return");
 
@@ -135,10 +138,19 @@ public class MainFrame extends JFrame {
         return southPanel;
     }
 
+    private void refreshMemberCombo(){
+        memberCombo.removeAllItems();
+
+        for(Member member : controller.getMembers()){
+            String memberInfo = member.getMemberId() + " - " + member.getName();
+            memberCombo.addItem(memberInfo);
+        }
+    }
+
     private void refreshTable(){
         tableModel.setRowCount(0);
 
-        for(LibraryItem item : library.getLibraryItem()){
+        for(LibraryItem item : controller.getItems()){
             String type = "";
             String detail = "";
 
