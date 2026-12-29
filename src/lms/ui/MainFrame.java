@@ -129,8 +129,10 @@ public class MainFrame extends JFrame {
                 new FlowLayout(FlowLayout.RIGHT)
         );
 
+        JLabel memberLabel = new JLabel("Member: ");
         memberCombo = new JComboBox<>();
 
+        buttonPanel.add(memberLabel);
         buttonPanel.add(memberCombo);
 
         borrowButton = new JButton("Borrow");
