@@ -3,6 +3,7 @@ package lms;
 import lms.model.*;
 import lms.service.Library;
 import lms.ui.MainFrame;
+import lms.service.LibraryController;
 
 import javax.swing.*;
 
@@ -34,7 +35,9 @@ public class GuiMain {
         library.addMember(st1);
 
         SwingUtilities.invokeLater(() -> {
-            MainFrame frame = new MainFrame(library);
+            LibraryController controller = new LibraryController(library);
+
+            MainFrame frame = new MainFrame(controller);
             frame.setVisible(true);
         });
     }
